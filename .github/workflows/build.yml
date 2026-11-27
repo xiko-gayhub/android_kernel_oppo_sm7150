@@ -50,12 +50,12 @@ jobs:
           export KBUILD_BUILD_USER=$(echo ${{ github.actor }})
           export ARCH="arm64"
           export SUBARCH="arm64"
-          export LLVM=1
+          #export LLVM=1
           export PATH="$GITHUB_WORKSPACE/workdir/clang/bin:$PATH"
 
           cd $GITHUB_WORKSPACE/workdir/source
-          make O=out CC=clang vendor/sdmsteppe-perf_defconfig vendor/oplus/sm7150-common.config vendor/oplus/OP4AA7.config
-          make -j$(nproc --all) O=out CC=clang DTC=dtc 2>&1 | tee kernel.log
+          make O=out CC=clang LD=ld.lld HOSTCC=gcc HOSTLD=ld vendor/sdmsteppe-perf_defconfig vendor/oplus/sm7150-common.config vendor/oplus/OP4AA7.config
+          make -j$(nproc --all) O=out CC=clang LD=ld.lld HOSTCC=gcc HOSTLD=ld DTC=dtc 2>&1 | tee kernel.log
 
       - name: Upload logs
         uses: actions/upload-artifact@v4
