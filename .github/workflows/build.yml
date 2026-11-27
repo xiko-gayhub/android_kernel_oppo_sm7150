@@ -50,8 +50,7 @@ jobs:
           export KBUILD_BUILD_USER=$(echo ${{ github.actor }})
           export ARCH="arm64"
           export SUBARCH="arm64"
-          export CROSS_COMPILE="aarch64-linux-gnu-"
-          export CLANG_TRIPLE="aarch64-linux-gnu-"
+          export LLVM=1
           export PATH="$GITHUB_WORKSPACE/workdir/clang/bin:$PATH"
 
           cd $GITHUB_WORKSPACE/workdir/source
