@@ -80,9 +80,9 @@ jobs:
           name: Image-gz-4.14
           path: workdir/source/out/arch/arm64/boot/Image.gz
 
-      - name: Upload kernel file
+      - name: Upload dtb file
         if: env.CHECK_FILE_IS_OK == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: Image-gz-dtb-4.14
-          path: workdir/source/out/arch/arm64/boot/Image.gz-dtb
+          name: dtb
+          path: workdir/source/out/arch/arm64/boot/dts/19111/*
